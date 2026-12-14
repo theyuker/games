@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>הדברים שלי</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icons/favicon.png">
@@ -11,66 +11,187 @@
 <meta name="apple-mobile-web-app-title" content="הדברים שלי">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing:border-box; }
-  html { min-height:100%; background:linear-gradient(160deg,#8f6bff 0%,#5b8cff 50%,#2fd3c7 100%); }
-  body { margin:0; min-height:100vh; font-family:"Rubik","Segoe UI",Arial,sans-serif; color:#1e1b3a; padding:24px 16px 40px; }
-  h1 { text-align:center; color:#fff; font-size:38px; margin:10px 0 20px; text-shadow:0 4px 20px rgba(40,20,120,.35); }
-  h2 { color:#fff; font-size:26px; max-width:900px; margin:30px auto 14px; text-shadow:0 3px 14px rgba(40,20,120,.3); }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:18px; max-width:900px; margin:0 auto; }
-  a.game { display:block; text-decoration:none; color:inherit; background:#ffffffee; border-radius:24px; padding:24px;
-           box-shadow:0 16px 40px rgba(40,20,120,.25); transition:transform .15s; }
-  a.game:hover { transform:translateY(-4px); }
-  .icon { font-size:48px; }
-  .name { font-size:24px; font-weight:800; margin:8px 0 4px; }
-  .desc { color:#6f6a8f; font-size:16px; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html { min-height:100%; background:linear-gradient(160deg,#8f6bff 0%,#5b8cff 50%,#2fd3c7 100%); background-attachment:fixed; }
+  body { margin:0; min-height:100vh; font-family:"Rubik","Segoe UI",Arial,sans-serif; color:#fff;
+         padding:max(18px,env(safe-area-inset-top)) 14px 90px; }
+  h1 { text-align:center; font-size:26px; margin:6px 0 14px; text-shadow:0 3px 14px rgba(40,20,120,.35); }
+  h2 { font-size:15px; font-weight:600; max-width:560px; margin:18px auto 10px; padding:0 6px; opacity:.9; }
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px 10px; max-width:560px; margin:0 auto; }
+  @media (min-width:600px) { .grid { grid-template-columns:repeat(6,1fr); max-width:760px; } h2 { max-width:760px; } }
+  a.game { display:flex; flex-direction:column; align-items:center; text-decoration:none; color:#fff; touch-action:manipulation;
+           user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+  .icon { width:64px; height:64px; border-radius:18px; display:flex; align-items:center; justify-content:center; font-size:36px;
+          background:linear-gradient(145deg,var(--c1),var(--c2)); box-shadow:0 8px 18px rgba(30,15,100,.3); transition:transform .12s; }
+  a.game:active .icon { transform:scale(.92); }
+  .name { margin-top:6px; font-size:12.5px; font-weight:600; text-align:center; line-height:1.25; max-width:84px;
+          text-shadow:0 1px 6px rgba(30,15,100,.45); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .desc { display:none; }
+
+  /* edit (arrange) mode */
+  body.edit a.game { touch-action:none; cursor:grab; }
+  body.edit .icon { animation:wiggle .28s infinite alternate ease-in-out; }
+  body.edit a.game:nth-child(even) .icon { animation-delay:-.14s; }
+  @keyframes wiggle { from { transform:rotate(-2.5deg); } to { transform:rotate(2.5deg); } }
+  a.game.dragging { opacity:.35; }
+  .ghost { position:fixed; z-index:50; pointer-events:none; transform:translate(-50%,-50%) scale(1.12); }
+  .ghost .icon { animation:none; box-shadow:0 14px 30px rgba(30,15,100,.45); }
+
+  .bar { position:fixed; left:0; right:0; bottom:0; display:flex; justify-content:center; gap:10px;
+         padding:12px 14px max(12px,env(safe-area-inset-bottom)); pointer-events:none; }
+  .bar button { pointer-events:auto; font:inherit; font-size:15px; font-weight:600; border:0; border-radius:999px; padding:10px 18px;
+                background:#ffffffe6; color:#4b3bb5; box-shadow:0 8px 20px rgba(30,15,100,.3); }
+  .bar .reset { display:none; background:#ffffff99; }
+  body.edit .bar .reset { display:block; }
+  .hint { display:none; text-align:center; font-size:13px; opacity:.9; margin:-6px 0 8px; }
+  body.edit .hint { display:block; }
 </style>
 </head>
 <body>
   <h1>⭐ הדברים שלי</h1>
+  <div class="hint">גוררים אייקון כדי להזיז אותו</div>
 
   <h2>🎮 משחקים</h2>
-  <div class="grid">
-    <!-- every new game: add a card here -->
-    <a class="game" href="multiplication-game/">
+  <div class="grid" data-section="games">
+    <!-- every new game: add a card here (with a unique data-id) -->
+    <a class="game" data-id="multiplication" href="multiplication-game/">
       <div class="icon">🚀</div>
       <div class="name">מרוץ החשבון</div>
       <div class="desc">כפל, חילוק, חיבור וחיסור בקול, נגד השעון, עם טבלת שיאים</div>
     </a>
-    <a class="game" href="snakes-ladders/">
+    <a class="game" data-id="snakes" href="snakes-ladders/">
       <div class="icon">🐍</div>
       <div class="name">סולמות ונחשים</div>
       <div class="desc">2–5 שחקנים, 1–3 קוביות, עם תרגילי חיבור או בלי</div>
     </a>
-    <a class="game" href="penalty/">
+    <a class="game" data-id="penalty" href="penalty/">
       <div class="icon">⚽</div>
-      <div class="name">פנדלים מ-11 מטר</div>
+      <div class="name">פנדלים</div>
       <div class="desc">מול המחשב, 2 או 3 שחקנים – במקלדת, או כל אחד מהטלפון שלו</div>
     </a>
-    <a class="game" href="english-vocab/">
+    <a class="game" data-id="vocab" href="english-vocab/">
       <div class="icon">🔤</div>
       <div class="name">מסע המילים</div>
       <div class="desc">מילים באנגלית לכיתה ד׳: 6 משחקים – להגיד, לבחור, לאיית, להקשיב, זיכרון ומרוץ</div>
     </a>
-    <a class="game" href="car-logos/">
+    <a class="game" data-id="car-logos" href="car-logos/">
       <div class="icon">🚗</div>
       <div class="name">מי המותג?</div>
       <div class="desc">387 סמלי רכב מכל העולם: רואים סמל ואומרים או כותבים את המותג, בעברית או באנגלית</div>
     </a>
-    <a class="game" href="rogatka-space/">
+    <a class="game" data-id="rogatka" href="rogatka-space/">
       <div class="icon">🪐</div>
       <div class="name">רוגטקה לחלל</div>
       <div class="desc">מתאמנים, משדרגים ומשגרים לחלל, מתחמקים מאסטרואידים. לבד או עם חברים</div>
     </a>
   </div>
 
-  <h2>🧰 אפליקציות פרטיות</h2>
-  <div class="grid">
-    <!-- every new personal app: add a card here -->
-    <a class="game" href="https://split-makdasi.vercel.app/">
+  <h2>🧰 אפליקציות</h2>
+  <div class="grid" data-section="apps">
+    <!-- every new personal app: add a card here (with a unique data-id) -->
+    <a class="game" data-id="split" href="https://games-src.vercel.app/">
       <div class="icon">💸</div>
       <div class="name">ספליט מקדאסי</div>
       <div class="desc">חלוקת הוצאות טיול בין חברים: מי שילם, על מי מתחלק, ובסוף כל אחד יודע למי להעביר</div>
     </a>
   </div>
+
+  <div class="bar">
+    <button class="reset" id="reset">סדר מקורי</button>
+    <button id="edit">סידור</button>
+  </div>
+
+<script>
+(() => {
+  const KEY = 'my-things-order-v1';
+  const PALETTE = [['#ff8a65','#ff5277'],['#ffd54f','#ff9f43'],['#69f0ae','#1fb6a6'],['#82b1ff','#5b5bff'],
+                   ['#ea80fc','#9c4dff'],['#4dd0e1','#3a7bd5'],['#ffab91','#e05297'],['#b2ff59','#2fb35a']];
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } },
+    set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} },
+    clear() { try { localStorage.removeItem(KEY); } catch {} }
+  };
+  const grids = [...document.querySelectorAll('.grid')];
+  const original = new Map(grids.map(g => [g, [...g.querySelectorAll('a.game')]]));
+
+  // stable colour per item, independent of position
+  document.querySelectorAll('a.game').forEach(a => {
+    let h = 0; for (const ch of a.dataset.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const [c1, c2] = PALETTE[h % PALETTE.length];
+    a.style.setProperty('--c1', c1); a.style.setProperty('--c2', c2);
+    a.title = a.querySelector('.desc')?.textContent || '';
+    a.draggable = false;
+  });
+
+  function applySaved() {
+    const saved = store.get();
+    grids.forEach(g => {
+      const ids = saved[g.dataset.section]; if (!Array.isArray(ids)) return;
+      const items = [...g.querySelectorAll('a.game')];
+      const rank = id => { const i = ids.indexOf(id); return i < 0 ? ids.length : i; }; // new items go last
+      items.map((a, i) => [a, rank(a.dataset.id), i]).sort((x, y) => x[1] - y[1] || x[2] - y[2]).forEach(([a]) => g.appendChild(a));
+    });
+  }
+  function save() {
+    const o = {}; grids.forEach(g => o[g.dataset.section] = [...g.querySelectorAll('a.game')].map(a => a.dataset.id)); store.set(o);
+  }
+  applySaved();
+
+  // ---- edit mode ----
+  const body = document.body, editBtn = document.getElementById('edit');
+  let editing = false;
+  function setEdit(on) { editing = on; body.classList.toggle('edit', on); editBtn.textContent = on ? 'סיום' : 'סידור'; if (!on) save(); }
+  editBtn.onclick = () => setEdit(!editing);
+  document.getElementById('reset').onclick = () => { store.clear(); original.forEach((items, g) => items.forEach(a => g.appendChild(a))); };
+
+  // long press on an icon also enters edit mode (like a phone home screen)
+  let pressTimer = null, pressedLink = null, suppressClick = false;
+
+  // ---- drag ----
+  let drag = null;
+  function startDrag(a, e) {
+    const r = a.getBoundingClientRect();
+    const ghost = a.cloneNode(true); ghost.classList.add('ghost'); ghost.style.width = r.width + 'px';
+    body.appendChild(ghost); a.classList.add('dragging');
+    drag = { a, grid: a.parentElement, ghost };
+    moveGhost(e);
+  }
+  function moveGhost(e) { drag.ghost.style.left = e.clientX + 'px'; drag.ghost.style.top = e.clientY + 'px'; }
+  function onMove(e) {
+    if (!drag) return;
+    e.preventDefault(); moveGhost(e);
+    const items = [...drag.grid.querySelectorAll('a.game')].filter(x => x !== drag.a);
+    let target = null, before = true;
+    for (const it of items) {
+      const r = it.getBoundingClientRect();
+      if (e.clientY >= r.top - 8 && e.clientY <= r.bottom + 8 && e.clientX >= r.left - 5 && e.clientX <= r.right + 5) {
+        target = it; before = e.clientX > r.left + r.width / 2; break; // RTL: right half = before
+      }
+    }
+    if (target) drag.grid.insertBefore(drag.a, before ? target : target.nextSibling);
+  }
+  function endDrag() {
+    if (!drag) return;
+    drag.ghost.remove(); drag.a.classList.remove('dragging'); drag = null; save();
+  }
+
+  document.addEventListener('pointerdown', e => {
+    const a = e.target.closest('a.game'); if (!a || a.classList.contains('ghost')) return;
+    if (editing) { e.preventDefault(); a.setPointerCapture?.(e.pointerId); startDrag(a, e); return; }
+    pressedLink = a; clearTimeout(pressTimer);
+    pressTimer = setTimeout(() => { suppressClick = true; setEdit(true); }, 550);
+  });
+  document.addEventListener('pointermove', e => {
+    if (drag) return onMove(e);
+    if (pressTimer && Math.abs(e.movementX) + Math.abs(e.movementY) > 6) { clearTimeout(pressTimer); pressTimer = null; }
+  }, { passive:false });
+  ['pointerup','pointercancel'].forEach(t => document.addEventListener(t, () => { clearTimeout(pressTimer); pressTimer = null; endDrag(); }));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a.game'); if (!a) return;
+    if (editing || suppressClick) { e.preventDefault(); suppressClick = false; }
+  });
+  document.addEventListener('contextmenu', e => { if (e.target.closest('a.game')) e.preventDefault(); });
+})();
+</script>
 </body>
 </html>

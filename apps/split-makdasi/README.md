@@ -2,8 +2,8 @@
 
 חלוקת הוצאות טיול בין חברים: כל אחד מכניס מה ששילם ועל מי זה מתחלק, ובסוף כל אחד יודע למי להעביר וכמה.
 
-- **כתובת:** https://split-makdasi.vercel.app
-- **איפה זה רץ:** Vercel (פרויקט `split-makdasi`), עם Vercel Blob לשמירת הנתונים. לא רץ על GitHub Pages, כי צריך שרת.
+- **כתובת:** https://games-src.vercel.app/
+- **איפה זה רץ:** Vercel בחשבון הפרטי (פרויקט `games-src`), עם Vercel Blob לשמירת הנתונים. לא רץ על GitHub Pages, כי צריך שרת.
 - **הקוד:** בתיקייה `src/` — `index.html` (כל הממשק), `api/trip.js` (השרת), `package.json`, `vercel.json`.
 - הקובץ `index.html` שבתיקייה הזו רק מעביר לכתובת ב-Vercel.
 

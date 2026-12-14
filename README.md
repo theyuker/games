@@ -17,6 +17,6 @@
 
 | אפליקציה | תיקייה | תיאור |
 |---|---|---|
-| 💸 ספליט מקדאסי | [`apps/split-makdasi`](apps/split-makdasi/) | חלוקת הוצאות טיול בין חברים בקישור מוואטסאפ. רצה ב-Vercel: https://split-makdasi.vercel.app |
+| 💸 ספליט מקדאסי | [`apps/split-makdasi`](apps/split-makdasi/) | חלוקת הוצאות טיול בין חברים בקישור מוואטסאפ. רצה ב-Vercel: https://games-src.vercel.app |
 
 זיהוי הקול עובד ב-Google Chrome (או Edge) במחשב ובאנדרואיד.
